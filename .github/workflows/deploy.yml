@@ -50,7 +50,68 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  smoke:
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Smoke test the live site
+        env:
+          SITE_URL: ${{ needs.deploy.outputs.page_url }}
+        run: |
+          set -euo pipefail
+          site="${SITE_URL%/}/"
+          echo "Smoke testing ${site}"
+
+          # Pages can take a few seconds to serve a fresh deployment.
+          code="000"
+          for attempt in $(seq 1 12); do
+            code="$(curl -sS -o /tmp/index.html -w '%{http_code}' "$site" || true)"
+            if [ "$code" = "200" ]; then break; fi
+            echo "Attempt ${attempt}: HTTP ${code}; waiting for Pages to propagate"
+            sleep 5
+          done
+
+          if [ "$code" != "200" ]; then
+            echo "::error::Live URL returned HTTP ${code}"
+            head -c 500 /tmp/index.html || true
+            exit 1
+          fi
+
+          if ! grep -q '<title>SokeriBLE' /tmp/index.html; then
+            echo "::error::Landing page served an unexpected title"
+            exit 1
+          fi
+          echo "Landing page returned 200 with the expected title"
+
+          asset="$(grep -oE '(\./)?assets/index-[A-Za-z0-9_-]+\.js' /tmp/index.html | head -n 1)"
+          if [ -z "$asset" ]; then
+            echo "::error::No main JS bundle reference found in index.html"
+            exit 1
+          fi
+
+          asset_url="${site}${asset#./}"
+          code="$(curl -sS -D /tmp/bundle.headers -o /tmp/bundle.js -w '%{http_code}' "$asset_url")"
+          if [ "$code" != "200" ]; then
+            echo "::error::JS bundle returned HTTP ${code}: ${asset_url}"
+            exit 1
+          fi
+          if ! grep -qi '^content-type: application/javascript' /tmp/bundle.headers; then
+            echo "::error::JS bundle served with an unexpected content type"
+            cat /tmp/bundle.headers
+            exit 1
+          fi
+
+          bytes="$(wc -c < /tmp/bundle.js)"
+          if [ "$bytes" -lt 10000 ]; then
+            echo "::error::JS bundle is suspiciously small (${bytes} bytes)"
+            exit 1
+          fi
+          echo "JS bundle OK: ${asset#./} (${bytes} bytes)"
