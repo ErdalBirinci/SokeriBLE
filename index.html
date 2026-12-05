@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SokeriBLE — Read your glucose meter from the browser</title>
+    <meta
+      name="description"
+      content="SokeriBLE connects to the standard Bluetooth Glucose Profile (0x1808) with Web Bluetooth. Pull every stored reading from your meter and export clean CSV or JSON. No vendor software, no account, no cloud."
+    />
+    <meta name="theme-color" content="#f8f6f1" />
+    <meta property="og:title" content="SokeriBLE — Web Bluetooth glucose meter reader" />
+    <meta
+      property="og:description"
+      content="A direct GATT reader for the standard Glucose Profile. Every stored fingerstick, decoded in the browser and exported as CSV or JSON."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip-link" href="#reader">Skip to the reader</a>
+
+    <header class="site-header" id="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="#top" aria-label="SokeriBLE home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M12 3.2c3.3 4.2 5.4 7.1 5.4 9.7a5.4 5.4 0 0 1-10.8 0c0-2.6 2.1-5.5 5.4-9.7Z" />
+              <path d="M9.2 13.4a2.9 2.9 0 0 0 2.9 2.9" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="brand-text">Sokeri<span>BLE</span></span>
+        </a>
+
+        <nav class="primary-nav" aria-label="Primary">
+          <a href="#how">How it works</a>
+          <a href="#reader">Reader</a>
+          <a href="#compatibility">Compatibility</a>
+          <a href="#privacy">Privacy</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+
+        <div class="header-actions">
+          <a
+            class="github-link"
+            href="https://github.com/ErdalBirinci/SokeriBLE"
+            target="_blank"
+            rel="noreferrer noopener"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-1.05-.01-1.9-2.78.62-3.37-1.21-3.37-1.21-.45-1.19-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.9 1.57 2.34 1.12 2.91.86.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 2.5-.34c.85 0 1.7.12 2.5.34 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.26 10.26 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"
+              />
+            </svg>
+            <span>GitHub</span>
+          </a>
+          <button class="btn btn-primary btn-sm" type="button" data-connect>
+            Connect a meter
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="shell hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              Open source · Web Bluetooth · GLS 0x1808
+            </p>
+            <h1>Your meter already remembers. Now your browser can read it.</h1>
+            <p class="lede">
+              SokeriBLE talks straight to the standard Bluetooth Glucose Profile. Connect once,
+              pull every fingerstick stored on the meter, and leave with clean CSV or JSON —
+              no vendor software, no cloud account, no cable.
+            </p>
+
+            <div class="hero-cta">
+              <button class="btn btn-primary" type="button" data-connect>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <path d="m8.5 7.5-5 4.5 5 4.5M15.5 7.5l5 4.5-5 4.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                Connect a meter
+              </button>
+              <button class="btn btn-ghost" type="button" data-demo>
+                Try sample data
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+
+            <ul class="hero-points">
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="m5 12.5 4.5 4.5L19 7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                Standard GLS meters
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="m5 12.5 4.5 4.5L19 7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                Read-only by design
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <path d="m5 12.5 4.5 4.5L19 7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                Nothing uploaded
+              </li>
+            </ul>
+
+            <p class="fineprint" id="browser-note">
+              Needs Web Bluetooth: Chrome or Edge on desktop, Chrome on Android. The page is
+              served over HTTPS and never sends your readings anywhere.
+            </p>
+          </div>
+
+          <div class="hero-art" aria-hidden="true">
+            <div class="art-glow"></div>
+            <article class="preview-card">
+              <header class="preview-head">
+                <div class="preview-device">
+                  <span class="live-dot"></span>
+                  <div>
+                    <strong>Glucose meter</strong>
+                    <small>Glucose Service · 0x1808</small>
+                  </div>
+                </div>
+                <span class="pill pill-good">Synced</span>
+              </header>
+
+              <div class="preview-reading">
+                <span class="preview-label">Latest reading</span>
+                <div class="preview-value"><span>112</span><em>mg/dL</em></div>
+                <span class="preview-meta">Today, 08:12 · Capillary whole blood · Fasting</span>
+              </div>
+
+              <div class="preview-spark">
+                <svg viewBox="0 0 320 76" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="spark-fill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#0f5f4e" stop-opacity="0.16" />
+                      <stop offset="100%" stop-color="#0f5f4e" stop-opacity="0" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M0 56 L32 48 L64 52 L96 38 L128 44 L160 28 L192 36 L224 22 L256 30 L288 18 L320 24 L320 76 L0 76 Z"
+                    fill="url(#spark-fill)"
+                  />
+                  <path
+                    d="M0 56 L32 48 L64 52 L96 38 L128 44 L160 28 L192 36 L224 22 L256 30 L288 18 L320 24"
+                    fill="none"
+                    stroke="#0f5f4e"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <circle cx="288" cy="18" r="3.4" fill="#0f5f4e" stroke="#fffdfa" stroke-width="2" />
+                </svg>
+              </div>
+
+              <ul class="preview-list">
+                <li>
+                  <time>Yesterday, 21:40</time>
+                  <span>146 mg/dL</span>
+                  <em>After dinner</em>
+                </li>
+                <li>
+                  <time>Yesterday, 08:05</time>
+                  <span>104 mg/dL</span>
+                  <em>Fasting</em>
+                </li>
+                <li>
+                  <time>2 Dec, 19:22</time>
+                  <span>132 mg/dL</span>
+                  <em>Before dinner</em>
+                </li>
+              </ul>
+
+              <footer class="preview-foot">
+                <span><strong>28</strong> readings stored</span>
+                <span class="preview-file">readings.csv</span>
+              </footer>
+            </article>
+
+            <div class="float-card float-a">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <path d="M12 3.5 5 6.5v5c0 4.2 3 7.4 7 8.9 4-1.5 7-4.7 7-8.9v-5L12 3.5Z" stroke-linejoin="round" />
+                <path d="m9.2 12 2 2 3.6-3.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              No account needed
+            </div>
+          </div>
+        </div>
+
+        <div class="shell">
+          <ul class="trust-strip">
+            <li>
+              <strong>Direct GATT link</strong>
+              <span>The browser talks to the meter, not to a server.</span>
+            </li>
+            <li>
+              <strong>Full memory, not just the last test</strong>
+              <span>Report Stored Records pulls the whole history.</span>
+            </li>
+            <li>
+              <strong>Decoded, not dumped</strong>
+              <span>Units, sample type, meal tags and sensor flags.</span>
+            </li>
+            <li>
+              <strong>Files you keep</strong>
+              <span>CSV and JSON generated locally in one click.</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section" id="how">
+        <div class="shell">
+          <div class="section-head">
+            <p class="eyebrow">How it works</p>
+            <h2>Three steps, one of them is yours.</h2>
+            <p class="section-lede">
+              No companion app, no pairing wizard of your own, no data pipeline. The whole
+              exchange is a standard GATT conversation your browser already knows how to hold.
+            </p>
+          </div>
+
+          <ol class="steps">
+            <li class="step-card">
+              <span class="step-index">01</span>
+              <h3>Choose the meter</h3>
+              <p>
+                Grant Bluetooth access in the browser chooser. SokeriBLE looks for devices that
+                advertise the Glucose Service, and offers a scan-everything fallback for meters
+                with quieter advertising.
+              </p>
+            </li>
+            <li class="step-card">
+              <span class="step-index">02</span>
+              <h3>Request the memory</h3>
+              <p>
+                It writes <em>Report Stored Records</em> to the Record Access Control Point and
+                decodes each notification: glucose value, sample type, meal and tester tags,
+                medication, HbA1c and sensor status.
+              </p>
+            </li>
+            <li class="step-card">
+              <span class="step-index">03</span>
+              <h3>Take the file</h3>
+              <p>
+                Review readings in mg/dL or mmol/L, open any row to inspect its raw frame, then
+                export CSV or JSON straight to your device. Nothing is stored for you.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section section-reader" id="reader">
+        <div class="shell">
+          <div class="section-head split">
+            <div>
+              <p class="eyebrow">The reader</p>
+              <h2>Your meter, on the record.</h2>
+              <p class="section-lede">
+                Connect, pull the history, and keep what matters. Every value below is decoded
+                from your own device — the sample data button is there if you just want to see
+                the interface first.
+              </p>
+            </div>
+            <div class="reader-toolbar" id="reader-toolbar" hidden></div>
+          </div>
+
+          <div id="app-root">
+            <div class="app-skeleton" role="status" aria-live="polite">
+              <span class="skeleton-dot"></span>
+              Checking Bluetooth availability…
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="compatibility">
+        <div class="shell">
+          <div class="section-head">
+            <p class="eyebrow">Compatibility</p>
+            <h2>If it speaks GLS, it works.</h2>
+            <p class="section-lede">
+              SokeriBLE implements the Bluetooth SIG Glucose Service, not a brand's private
+              protocol. That is the whole compatibility story — and also its limit.
+            </p>
+          </div>
+
+          <div class="table-card">
+            <table>
+              <caption class="visually-hidden">
+                Glucose meter compatibility with the standard Glucose Service
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Meter family</th>
+                  <th scope="col">Transport</th>
+                  <th scope="col">Glucose Service 0x1808</th>
+                  <th scope="col">Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Contour Next One</td>
+                  <td>BLE GATT</td>
+                  <td><span class="pill pill-good">Reported working</span></td>
+                  <td>
+                    Pair once in your OS Bluetooth settings, wake the meter, then connect here.
+                    Firmware and region can change what is exposed.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Generic GLS meters &amp; OEM sensors</td>
+                  <td>BLE GATT</td>
+                  <td><span class="pill pill-good">Supported</span></td>
+                  <td>
+                    Any device that implements the Glucose Service with Record Access Control
+                    Point write and indication. The reference sensors used in silicon vendor
+                    kits are a common example.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Accu-Chek Guide / Instant / Performa Connect</td>
+                  <td>BLE, vendor service</td>
+                  <td><span class="pill pill-muted">Not supported</span></td>
+                  <td>
+                    These models expose a proprietary protocol instead of 0x1808. SokeriBLE will
+                    not reverse-engineer vendor services, by design.
+                  </td>
+                </tr>
+                <tr>
+                  <td>FreeStyle Libre sensors</td>
+                  <td>NFC / vendor BLE</td>
+                  <td><span class="pill pill-muted">Not supported</span></td>
+                  <td>
+                    Sensor data is not published through the Glucose Service and is not a
+                    fingerstick record.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Contour Next / Next USB</td>
+                  <td>USB HID</td>
+                  <td><span class="pill pill-muted">Not applicable</span></td>
+                  <td>Wired-only meters are outside what a browser can address.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="table-note">
+            Community reports only — firmware differs by region and revision, so a listed meter
+            can still refuse the link. If a meter does not appear in the chooser, it either does
+            not advertise 0x1808 or it is already bonded to another app.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="privacy">
+        <div class="shell">
+          <div class="section-head">
+            <p class="eyebrow">Privacy</p>
+            <h2>Health data with nowhere else to go.</h2>
+            <p class="section-lede">
+              There is no backend in this project. No analytics, no cookies, no fonts fetched
+              from a third party, no error reporting that carries your readings along.
+            </p>
+          </div>
+
+          <div class="privacy-grid">
+            <article class="privacy-card">
+              <span class="privacy-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M4 12h4l2-5 4 10 2-5h4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <h3>One hop, no middleman</h3>
+              <p>
+                The GATT connection runs from this tab to the meter over Bluetooth. Readings are
+                parsed in JavaScript on your machine and never placed in a request body.
+              </p>
+            </article>
+            <article class="privacy-card">
+              <span class="privacy-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <rect x="4" y="4" width="16" height="16" rx="3" />
+                  <path d="M8 9h8M8 13h8M8 17h5" stroke-linecap="round" />
+                </svg>
+              </span>
+              <h3>Session memory only</h3>
+              <p>
+                Readings live in the page for as long as the tab stays open. Close it and they
+                are gone — the CSV or JSON you export is the only copy that survives.
+              </p>
+            </article>
+            <article class="privacy-card">
+              <span class="privacy-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M12 3.5 5 6.5v5c0 4.2 3 7.4 7 8.9 4-1.5 7-4.7 7-8.9v-5L12 3.5Z" stroke-linejoin="round" />
+                  <path d="m9.2 12 2 2 3.6-3.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <h3>Read-only on purpose</h3>
+              <p>
+                SokeriBLE requests records and never writes measurements, deletes history or
+                changes your meter's clock. The only write it sends is the standard report request.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <div class="shell faq-grid">
+          <div class="section-head faq-head">
+            <p class="eyebrow">FAQ</p>
+            <h2>Questions worth asking.</h2>
+            <p class="section-lede">
+              Bluetooth glucose readers live or die on details. These are the ones that come up
+              first.
+            </p>
+          </div>
+
+          <div class="faq-list">
+            <details open>
+              <summary>Which browsers support this?</summary>
+              <p>
+                Chrome, Edge and Opera on desktop, plus Chrome on Android. Safari and Firefox do
+                not implement Web Bluetooth today, so the page will offer sample data instead.
+                The connection also requires HTTPS, which GitHub Pages provides.
+              </p>
+            </details>
+            <details>
+              <summary>My meter does not appear in the chooser. Why?</summary>
+              <p>
+                Two usual reasons: the meter does not advertise the Glucose Service in its
+                advertising packet, or it is already connected to the vendor app on your phone.
+                Disconnect the other app, wake the meter with a fresh strip or button press, then
+                try <em>Scan all devices</em>. If it still does not appear, its firmware probably
+                uses a private service.
+              </p>
+            </details>
+            <details>
+              <summary>Do I need to pair it in my operating system first?</summary>
+              <p>
+                Often, yes. Historical record access usually requires an authenticated link, so
+                bond the meter once in your system Bluetooth settings before connecting here. A
+                <span class="mono">NetworkError</span> or <span class="mono">SecurityError</span>
+                during a sync is usually a missing bond.
+              </p>
+            </details>
+            <details>
+              <summary>Is any of this uploaded?</summary>
+              <p>
+                No. There is no API to upload to. The app is static files on GitHub Pages, and
+                everything — parsing, charting, file creation — happens in the tab.
+              </p>
+            </details>
+            <details>
+              <summary>What exactly is the Record Access Control Point?</summary>
+              <p>
+                It is the Glucose Service's command channel. SokeriBLE writes
+                <span class="mono">0x01 0x01</span> — <em>Report Stored Records</em> with the
+                <em>All records</em> operator — then reads the meter's indication response. That
+                is why the whole history arrives instead of the single latest value a vendor app
+                usually shows.
+              </p>
+            </details>
+            <details>
+              <summary>Why is there no delete button?</summary>
+              <p>
+                The profile allows deleting stored records, and this app deliberately does not.
+                Read-only access is safer for the only copy of your history, and it keeps the
+                permission surface small.
+              </p>
+            </details>
+            <details>
+              <summary>Why do timestamps look off by a timezone?</summary>
+              <p>
+                The meter reports its own wall-clock time and an optional offset — there is no
+                timezone in the profile. SokeriBLE displays exactly what the meter recorded and
+                never shifts it into your computer's zone. If the meter's clock is wrong, the
+                record will be wrong too, and the app will flag it where it can.
+              </p>
+            </details>
+            <details>
+              <summary>Is this a medical device?</summary>
+              <p>
+                No. It is a read-only data access tool for your own meter. It does not diagnose,
+                dose, alert or replace your meter's display. Confirm every value on the device
+                itself and with your clinician before acting on it.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-band">
+        <div class="shell cta-inner">
+          <div>
+            <p class="eyebrow eyebrow-light">Your data, in a file</p>
+            <h2>Walk into your next appointment with a clean record.</h2>
+            <p>
+              Pull a few months of readings in seconds and hand over a CSV instead of a photo of
+              a screen.
+            </p>
+          </div>
+          <div class="cta-actions">
+            <button class="btn btn-light" type="button" data-connect>Connect a meter</button>
+            <button class="btn btn-outline-light" type="button" data-demo>Load sample data</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#top">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M12 3.2c3.3 4.2 5.4 7.1 5.4 9.7a5.4 5.4 0 0 1-10.8 0c0-2.6 2.1-5.5 5.4-9.7Z" />
+                <path d="M9.2 13.4a2.9 2.9 0 0 0 2.9 2.9" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span class="brand-text">Sokeri<span>BLE</span></span>
+          </a>
+          <p>
+            A small, honest Web Bluetooth reader for the standard Glucose Profile. Built as a
+            public reference for what a browser can do without a vendor app.
+          </p>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer">
+          <div>
+            <h3>Product</h3>
+            <a href="#reader">Reader</a>
+            <a href="#how">How it works</a>
+            <a href="#compatibility">Compatibility</a>
+            <a href="#faq">FAQ</a>
+          </div>
+          <div>
+            <h3>Source</h3>
+            <a href="https://github.com/ErdalBirinci/SokeriBLE" target="_blank" rel="noreferrer noopener">GitHub</a>
+            <a href="https://github.com/ErdalBirinci/SokeriBLE/blob/main/LICENSE" target="_blank" rel="noreferrer noopener">MIT License</a>
+            <a href="https://www.bluetooth.com/specifications/specs/glucose-profile-1-0-1/" target="_blank" rel="noreferrer noopener">Glucose Profile spec</a>
+            <a href="?demo=1">Sample session</a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="shell footer-bottom">
+        <p>
+          Not a medical device and not affiliated with any meter manufacturer. Bluetooth is a
+          trademark of the Bluetooth SIG. Always verify readings on your meter.
+        </p>
+        <p class="footer-mono">0x1808 · GLS 1.0.1</p>
+      </div>
+    </footer>
+
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
