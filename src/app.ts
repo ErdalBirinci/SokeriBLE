@@ -774,7 +774,7 @@ export class ReaderApp {
     }
 
     return `
-      <div class="table-wrap">
+      <div class="table-wrap" role="region" aria-label="Stored readings" tabindex="0">
         <table class="records">
           <thead>
             <tr>
