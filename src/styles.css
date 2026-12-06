@@ -9,8 +9,8 @@
   --card: #fffdfa;
   --ink: #121917;
   --ink-soft: #2c3733;
-  --muted: #64706a;
-  --muted-soft: #8a938e;
+  --muted: #55605a;
+  --muted-soft: #5f6963;
   --line: #e5e1d6;
   --line-strong: #d5d0c2;
   --accent: #0f5f4e;
@@ -433,7 +433,7 @@ code,
 
 .pill-muted {
   background: #f0eee7;
-  color: var(--muted);
+  color: var(--muted-soft);
 }
 
 /* --------------------------------------------------------------------------
@@ -531,7 +531,7 @@ code,
 
 .art-glow {
   position: absolute;
-  inset: -8% -6% -12%;
+  inset: -8% 0 -12%;
   z-index: 0;
   background: radial-gradient(circle at 60% 40%, rgba(15, 95, 78, 0.13), transparent 62%);
   filter: blur(6px);
@@ -1879,6 +1879,13 @@ table.records tbody tr.detail-row:hover {
    Compatibility
    -------------------------------------------------------------------------- */
 
+.table-hint {
+  display: none;
+  margin: 0 0 12px;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
 .table-card {
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
@@ -2313,8 +2320,17 @@ table.records tbody tr.detail-row:hover {
     gap: 36px;
   }
 
+  .table-hint {
+    display: block;
+  }
+
   .table-card {
     overflow-x: auto;
+  }
+
+  .table-card:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
   }
 
   .table-card table {

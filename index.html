@@ -15,6 +15,13 @@
       content="A direct GATT reader for the standard Glucose Profile. Every stored fingerstick, decoded in the browser and exported as CSV or JSON."
     />
     <meta property="og:type" content="website" />
+    <link rel="canonical" href="https://erdalbirinci.github.io/SokeriBLE/" />
+    <meta property="og:url" content="https://erdalbirinci.github.io/SokeriBLE/" />
+    <meta property="og:image" content="https://erdalbirinci.github.io/SokeriBLE/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The SokeriBLE landing page: the headline 'Your meter already remembers. Now your browser can read it.' beside a glucose reading of 112 mg/dL." />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
   </head>
   <body>
@@ -43,6 +50,7 @@
         <div class="header-actions">
           <a
             class="github-link"
+            aria-label="SokeriBLE on GitHub"
             href="https://github.com/ErdalBirinci/SokeriBLE"
             target="_blank"
             rel="noreferrer noopener"
@@ -295,7 +303,9 @@
             </p>
           </div>
 
-          <div class="table-card">
+          <p class="table-hint">Scroll sideways to see every column <span aria-hidden="true">→</span></p>
+
+          <div class="table-card" role="region" aria-label="Glucose meter compatibility" tabindex="0">
             <table>
               <caption class="visually-hidden">
                 Glucose meter compatibility with the standard Glucose Service
@@ -553,6 +563,7 @@
             <a href="https://github.com/ErdalBirinci/SokeriBLE/blob/main/LICENSE" target="_blank" rel="noreferrer noopener">MIT License</a>
             <a href="https://www.bluetooth.com/specifications/specs/glucose-profile-1-0-1/" target="_blank" rel="noreferrer noopener">Glucose Profile spec</a>
             <a href="?demo=1">Sample session</a>
+            <a href="https://erdalbirinci.github.io/SokeriLabs/">Sokeri Labs</a>
           </div>
         </nav>
       </div>
