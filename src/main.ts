@@ -49,3 +49,11 @@ if (header) {
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 }
+
+// The meter is the network here: the page should not need one. Registration is
+// best-effort, because a failure costs nothing.
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    void navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
