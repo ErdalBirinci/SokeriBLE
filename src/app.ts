@@ -221,7 +221,13 @@ export class ReaderApp {
     this.render();
     if (scroll) {
       showToast('Sample data loaded');
-      document.getElementById('reader')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      // The result is rendered synchronously, but the browser needs one frame to
+      // lay it out before the scroll and focus land on the right boxes.
+      window.requestAnimationFrame(() => {
+        document.getElementById('reader')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const title = document.getElementById('reader-title');
+        title?.focus({ preventScroll: true });
+      });
     }
   }
 
@@ -775,7 +781,7 @@ export class ReaderApp {
 
     return `
       <div class="table-wrap" role="region" aria-label="Stored readings" tabindex="0">
-        <table class="records">
+        <table class="records" role="table">
           <thead>
             <tr>
               <th scope="col">Recorded</th>
@@ -827,19 +833,19 @@ export class ReaderApp {
       : '<span class="tag">Clear</span>';
 
     return `
-      <tr>
-        <td class="cell-time">${escapeHtml(relativeDay(reading.measuredAt))}<small>${formatMeterTime(reading.measuredAt)} · ${escapeHtml(formatMeterWeekday(reading.measuredAt))}</small></td>
-        <td><span class="glucose-value is-${bucket}">${value}<em>${this.state.unit}</em></span></td>
-        <td><span class="tag">${escapeHtml(reading.typeLabel ?? 'Unknown')}</span></td>
-        <td>
+      <tr role="row">
+        <td role="cell" class="cell-time">${escapeHtml(relativeDay(reading.measuredAt))}<small>${formatMeterTime(reading.measuredAt)} · ${escapeHtml(formatMeterWeekday(reading.measuredAt))}</small></td>
+        <td role="cell"><span class="glucose-value is-${bucket}">${value}<em>${this.state.unit}</em></span></td>
+        <td role="cell"><span class="tag">${escapeHtml(reading.typeLabel ?? 'Unknown')}</span></td>
+        <td role="cell">
           <div class="cell-tags">${contextTags.length ? contextTags.join('') : '<span class="tag">No tags</span>'}</div>
         </td>
-        <td><div class="cell-tags">${statusTags}</div></td>
-        <td>
+        <td role="cell"><div class="cell-tags">${statusTags}</div></td>
+        <td role="cell">
           <button class="frame-toggle" type="button" data-action="toggle-frame" data-sequence="${reading.sequence}" aria-expanded="${expanded}" aria-controls="frame-${reading.sequence}">${expanded ? 'Hide' : 'Frame'}</button>
         </td>
       </tr>
-      ${expanded ? `<tr class="detail-row"><td colspan="6">${this.renderFrameDetails(reading)}</td></tr>` : ''}`;
+      ${expanded ? `<tr role="row" class="detail-row"><td role="cell" colspan="6">${this.renderFrameDetails(reading)}</td></tr>` : ''}`;
   }
 
   private renderFrameDetails(reading: GlucoseReading): string {
