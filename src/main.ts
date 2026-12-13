@@ -25,12 +25,12 @@ if (root && toolbar) {
   }
 
   for (const button of document.querySelectorAll<HTMLButtonElement>('[data-demo]')) {
-    button.addEventListener('click', () => app.loadDemo());
+    button.addEventListener('click', () => app.loadDemo(true));
   }
 
   // A shareable, device-free look at the reader: /?demo=1
   if (new URLSearchParams(window.location.search).get('demo') === '1') {
-    app.loadDemo(false);
+    app.loadDemo(true);
   }
 
   const note = document.getElementById('browser-note');
