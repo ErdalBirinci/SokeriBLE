@@ -9,7 +9,8 @@
 [![Web Bluetooth](https://img.shields.io/badge/Web%20Bluetooth-GATT%200x1808-0f5f4e.svg)](https://www.bluetooth.com/specifications/specs/glucose-profile-1-0-1/)
 
 **Live app:** https://erdalbirinci.github.io/SokeriBLE/  
-**Demo without a meter:** https://erdalbirinci.github.io/SokeriBLE/?demo=1
+**Demo without a meter:** https://erdalbirinci.github.io/SokeriBLE/?demo=1  
+**Part of:** [Sokeri Labs](https://erdalbirinci.github.io/SokeriLabs/) — the hub for the whole family of tools.
 
 > **SokeriBLE** is both the application and the repository: *sokeri* (sugar) over Bluetooth Low Energy. Source at [ErdalBirinci/SokeriBLE](https://github.com/ErdalBirinci/SokeriBLE).
 
